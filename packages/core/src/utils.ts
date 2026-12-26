@@ -2,7 +2,14 @@ import * as fs from "fs";
 import * as path from "path";
 
 export function isSubfolder(parent: string, child: string) {
-  return path.relative(parent, child).startsWith("..");
+  const relative = path.relative(parent, child);
+  // Only a real parent-directory segment means `child` is outside `parent`;
+  // a directory merely named "..foo" is still inside it.
+  return (
+    relative === ".." ||
+    relative.startsWith(".." + path.sep) ||
+    path.isAbsolute(relative)
+  );
 }
 
 export function getAbsoluteEnvPath(envPath: string, cwd: string) {
