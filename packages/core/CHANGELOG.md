@@ -1,5 +1,11 @@
 # @dotenv-run/core
 
+## 1.3.9
+
+### Patch Changes
+
+- d8322de: Fix `root` handling when the working directory name starts with `..` (e.g. `..app`), which skipped its env files.
+
 ## 1.3.8
 
 ### Patch Changes
