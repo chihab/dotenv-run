@@ -20,7 +20,8 @@
     "cli"
   ],
   "devDependencies": {
-    "jest-preset-angular": "^16.0.0"
+    "jest-preset-angular": "^16.0.0",
+    "typescript": "~6.0.0"
   },
   "peerDependencies": {
     "jest-preset-angular": "^16.0.0"
