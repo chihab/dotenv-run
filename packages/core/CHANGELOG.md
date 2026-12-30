@@ -1,5 +1,11 @@
 # @dotenv-run/core
 
+## 1.3.10
+
+### Patch Changes
+
+- 5013c95: Normalize paths and stop at the filesystem root in `getPathsDownTo` so trailing slashes, relative `cwd`, or non-matching roots on Windows do not walk past `root` or loop indefinitely.
+
 ## 1.3.9
 
 ### Patch Changes
