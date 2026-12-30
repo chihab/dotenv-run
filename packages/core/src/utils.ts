@@ -24,10 +24,15 @@ export function getAbsoluteEnvPath(envPath: string, cwd: string) {
 }
 
 export function getPathsDownTo(envPath: string, destination: string) {
-  let currentPath = destination;
+  const resolvedEnvPath = path.resolve(envPath);
+  let currentPath = path.resolve(destination);
   const paths = [currentPath];
-  while (currentPath !== envPath && currentPath !== "/") {
-    currentPath = path.dirname(currentPath);
+  while (path.relative(resolvedEnvPath, currentPath) !== "") {
+    const parent = path.dirname(currentPath);
+    if (parent === currentPath) {
+      break;
+    }
+    currentPath = parent;
     paths.push(currentPath);
   }
   return paths;
